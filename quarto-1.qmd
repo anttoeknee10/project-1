@@ -4,3 +4,45 @@ format: html
 author: Anthony Gao
 ---
 
+
+```{r}
+#| echo: false
+#| message: false
+library(tidyverse)
+library(palmerpenguins)
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+ggplot(data = penguins, 
+       aes(x = flipper_length_mm, 
+           y = bill_length_mm,
+           color = species)) +
+  geom_point(aes(shape = species), size = 3, alpha = 0.8, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, formula = y ~ x, linewidth = 1.2, alpha = 0.3, na.rm = TRUE) +
+  scale_color_manual(values = c("Adelie" = "#FF7F0F", "Chinstrap" = "#C54B8C", "Gentoo" = "#008B8B")) +
+  scale_shape_manual(values = c("Adelie" = 16, "Chinstrap" = 17, "Gentoo" = 18)) +
+  labs(
+    title = "Physical Dimensions of Palmer Penguins",
+    subtitle = "Flipper length vs. bill length for Adelie, Chinstrap, and Gentoo penguins",
+    x = "Flipper Length (mm)",
+    y = "Bill Length (mm)",
+    color = "Species",
+    shape = "Species",
+    caption = "Source: Palmer Station LTER | palmerpenguins package"
+  ) +
+  theme_minimal(base_size = 14) +
+  theme(
+    plot.title = element_text(face = "bold", size = 16, color = "#2c3e50"),
+    plot.subtitle = element_text(size = 11, color = "#7f8c8d", margin = margin(b = 15)),
+    plot.caption = element_text(size = 8, color = "#bdc3c7", face = "italic"),
+    legend.position = "bottom",
+    legend.background = element_rect(fill = "#fdfefe", color = "#e2e8f0", linewidth = 0.5),
+    legend.margin = margin(t = 6, r = 10, b = 6, l = 10),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(color = "#f2f4f4"),
+    plot.margin = margin(20, 20, 20, 20)
+  )
+```
